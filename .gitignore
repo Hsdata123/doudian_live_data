@@ -1,0 +1,8 @@
+input/
+output/
+proxy/captured_data/
+*.log
+__pycache__/
+*.pyc
+.vscode/
+.idea/

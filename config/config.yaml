@@ -1,0 +1,59 @@
+# 抖音直播数据获取系统配置文件
+
+# 代理配置
+proxy:
+  host: "127.0.0.1"
+  port: 8084
+
+# 请求配置
+request:
+  timeout: 30
+  retry_count: 3
+  retry_interval: 2
+  request_interval: 1.5
+
+# 登录配置
+login:
+  username: ""
+  password: ""
+  cookie_file: "cookies.json"
+  token_file: "tokens.json"
+
+# 直播间配置
+room:
+  base_url: "https://live.douyin.com"
+  compass_url: "https://compass.jinritemai.com"
+
+# 直播间数据接口配置
+api_endpoints:
+  # 直播大屏首页数据
+  core_data: "/compass_api/shop/live/live_screen/core_data"
+  # 流量分析
+  flow_distribution: "/compass_api/content_live/shop/live_screen/flow_distribution"
+  # 主播分析
+  anchor_lidar_detail: "/compass_api/shop/live/live_screen/anchor_lidar_detail"
+  # 商品分析（链接汇总）
+  product_list: "/compass_api/content_live/shop/live_screen/product_list_after_live"
+  # SKU详情
+  product_sku_detail: "/compass_api/shop/live/live_screen/product_sku_detail"
+  # 人群分析
+  portrait_info: "/compass_api/content_live/shop/live_screen/portrait_info"
+
+# 数据库配置（步骤2使用）
+database:
+  host: "localhost"
+  port: 3306
+  database: "doudian_live"
+  username: "root"
+  password: "123456"
+  charset: "utf8mb4"
+
+# 数据解析配置
+parser:
+  data_dir: "./proxy/captured_data"
+  output_dir: "./output"
+
+# 导出配置
+export:
+  output_dir: "./output"
+  file_format: "xlsx"
